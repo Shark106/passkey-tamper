@@ -7,7 +7,8 @@ no browser exploit, no memory corruption.
 **Status: unpatched.** Reported to Google, Microsoft, and Brave; classified
 infeasible twice.
 
-Demo video: https://x.com/Damzam275/status/2130216302187024517
+Demo video: https://youtu.be/e7GNxgTDEQw
+X post: https://x.com/Damzam275/status/2130216302187024517
 
 ## The bug
 
