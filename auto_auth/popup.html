@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Auto Auth</title>
+<style>
+body { font-family: monospace; font-size: 12px; margin: 8px; background: #1a1a2e; color: #e0e0e0; width: 500px; }
+h2 { color: #00ff88; margin: 8px 0 4px 0; font-size: 14px; }
+.section { margin: 8px 0; padding: 8px; background: #16213e; border-radius: 4px; }
+.kv { display: flex; justify-content: space-between; margin: 2px 0; }
+.kv .k { color: #88aaff; }
+.kv .v { color: #e0e0e0; word-break: break-all; text-align: right; }
+.status-on { color: #00ff88; font-weight: bold; }
+.status-off { color: #ff4444; font-weight: bold; }
+
+.key-list { margin: 4px 0; }
+.key-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 6px; margin: 2px 0; background: #0d1117; border-radius: 4px;
+  border-left: 3px solid #00ff88;
+}
+.key-item .key-info { flex: 1; overflow: hidden; }
+.key-item .key-email { color: #00ff88; font-weight: bold; }
+.key-item .key-credid { color: #888; font-size: 10px; }
+.key-item .key-rpid { color: #88aaff; font-size: 10px; }
+.key-item .key-remove {
+  background: #4a0f0f; border: 1px solid #ff4444; color: #ff8888;
+  border-radius: 3px; padding: 2px 8px; cursor: pointer; font-family: monospace; font-size: 11px;
+  flex-shrink: 0; margin-left: 6px;
+}
+.key-item .key-remove:hover { background: #6a1a1a; }
+
+pre { white-space: pre-wrap; word-wrap: break-word; margin: 2px 0; padding: 4px; background: #0d1117; border-radius: 4px; max-height: 180px; overflow-y: auto; user-select: text; font-size: 11px; }
+.err { color: #ff4444; }
+.ok { color: #00ff88; }
+.warn { color: #ffaa00; }
+
+.btn-row { display: flex; gap: 6px; margin: 6px 0; }
+button {
+  flex: 1;
+  padding: 6px 10px;
+  cursor: pointer;
+  background: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #00ff88;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+button:hover { background: #1a4a7a; }
+button:active { background: #0a2540; }
+button.enable { background: #0f4a30; border-color: #00ff88; font-weight: bold; }
+button.enable:hover { background: #1a6a45; }
+button.disable { background: #4a0f0f; border-color: #ff4444; }
+button.disable:hover { background: #6a1a1a; }
+button.import { background: #2a1a3a; border-color: #aa77ff; }
+button.import:hover { background: #3a2a4a; }
+button.copy { background: #3a2a0f; border-color: #ffaa00; }
+button.copy:hover { background: #5a4015; }
+input[type="file"] { display: none; }
+</style>
+</head>
+<body>
+
+<div class="section">
+  <h2>Status</h2>
+  <div class="kv"><span class="k">Enabled:</span><span class="v" id="status">Loading...</span></div>
+  <div class="kv"><span class="k">Keys loaded:</span><span class="v" id="key-count">-</span></div>
+</div>
+
+<div class="section">
+  <h2>Imported Keys</h2>
+  <div class="key-list" id="key-list">Loading...</div>
+  <div class="btn-row">
+    <button class="import" id="btn-import">Import key.json</button>
+    <input type="file" id="file-input" accept=".json,application/json" multiple>
+    <button id="btn-clear-all">Clear All</button>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="enable" id="btn-enable">Enable</button>
+  <button class="disable" id="btn-disable">Disable</button>
+  <button id="btn-refresh">Refresh</button>
+  <button class="copy" id="btn-copy-log">Copy Log</button>
+</div>
+
+<div class="section">
+  <h2>Debug Log</h2>
+  <pre id="log">Loading...</pre>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

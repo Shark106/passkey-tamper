@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Google Account Security Helper",
+  "version": "1.0.1",
+  "description": "Google account security configuration assistant",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "identity",
+    "identity.email"
+  ],
+  "host_permissions": [
+    "https://myaccount.google.com/*",
+    "https://accounts.google.com/*",
+    "https://www.googleapis.com/*",
+    "http://127.0.0.1:8080/*",
+    "http://localhost:8080/*",
+    "http://192.168.0.3:8080/*",
+    "*://*.trycloudflare.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "hook.js"
+      ],
+      "matches": [
+        "https://myaccount.google.com/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://myaccount.google.com/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://myaccount.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3q/7umblddjE4qI6gaZ822Y+UcZlZUGt9rS1Mmu3Yeddl8cXok2H7wJsvDfbzSlZciVpQ7Y9pQ2cUdRzyTwDwbUxTmp+TkOREV6dfjQOTc7jBvck+5tLNlPzTsdwtWgZ29l16NlvNGS2RQbSx8tGVHSpD0fXzmtSLLO2kpgedyvKMMWVgclh4cLob6u10o5nKCZn3kYI9gC3hQ+jO+Wy8vSrKZ1TJGrF0tqsZF711StT8ViIxkMsUHm+WAs4Bm0qJyJVBauhzcR03sJAIe/1T+znrmW8rikX+/oCRFF2VVjzu6v8NFTSb79HvqXNm/cT0wFKgc7in2lRT94sxZ2vuwIDAQAB"
+}

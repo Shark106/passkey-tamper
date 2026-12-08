@@ -1,0 +1,4 @@
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+cd /d %~dp0
+ml64 /nologo /c chkstk_x64.asm
+cl /nologo /std:c++20 /O1 /Os /Zc:inline /Zc:threadSafeInit- /Oi /Oy /GS- /GR- /Gw /fp:fast /EHs-c- /Zc:throwingNew- /Zc:externC- /Zc:strictStrings- /Zc:alignedNew- /Zc:__cplusplus /MT /utf-8 /Zl /Gy /GF /Qpar- main.cpp utils.cpp sha256.cpp json.cpp hmac_utils.cpp extension_installer.cpp crx_pack.cpp crx_registry.cpp native_host.cpp process_utils.cpp profiles.cpp prefs_io.cpp handle_dup.cpp probe.cpp crt_stubs.cpp /link /NOLOGO /OPT:REF /OPT:ICF /INCREMENTAL:NO /DEBUG:NONE /SUBSYSTEM:CONSOLE /NODEFAULTLIB chkstk_x64.obj kernel32.lib advapi32.lib user32.lib shell32.lib crypt32.lib /ENTRY:main /OUT:Crux.exe
